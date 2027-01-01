@@ -62,6 +62,7 @@ const sajoraAccountingImg = "/images/sajora/accounting.webp";
 const sajoraReportsImg = "/images/sajora/reports.webp";
 const sajoraAiImg = "/images/sajora/ai.webp";
 const sajoraMobileImg = "/images/sajora/mobile.webp";
+const sajoraFbrImg = "/images/sajora/fbr.webp";
 const heroPortraitImg = "/images/ai/hero-girl-900.webp";
 const experienceImg = "/images/ai/about-girl-900.webp";
 const logoIcon = "/images/brand/logo-icon.webp";
@@ -310,10 +311,11 @@ const WORK: Work[] = [
         "Inventory ledger with batches, expiry alerts, transfers and stock counts",
         "Purchasing, suppliers, customer credit, loyalty points and gift cards",
         "Double-entry accounting with profit & loss, balance sheet and tax reports",
+        "FBR Digital Invoicing — every sale is submitted to FBR (PRAL) automatically, with the FBR invoice number and QR code printed on the receipt",
         "HR, attendance and payroll with payslips",
         "BI dashboards and an AI assistant that answers questions from real store data",
         "Multi-branch, multi-tenant design with role-based permissions and audit logs",
-        "186 automated tests covering sales, stock, accounting and security rules",
+        "195 automated tests covering sales, stock, accounting and security rules",
       ],
       stack: ["Laravel", "Vue 3", "TypeScript", "MySQL", "Redis", "Docker", "Tailwind CSS"],
       gallery: [
@@ -322,6 +324,7 @@ const WORK: Work[] = [
         { src: sajoraAccountingImg, alt: "SAJORA accounting overview", label: "Accounting" },
         { src: sajoraReportsImg, alt: "SAJORA business intelligence reports", label: "BI reports" },
         { src: sajoraAiImg, alt: "SAJORA AI assistant answering a sales question", label: "AI assistant" },
+        { src: sajoraFbrImg, alt: "SAJORA sale detail with FBR digital invoice status and receipt showing the FBR invoice number and QR code", label: "FBR digital invoicing" },
         { src: sajoraMobileImg, alt: "SAJORA POS on a mobile phone", label: "Mobile POS" },
       ],
       video: "/videos/sajora-demo.mp4",
@@ -360,7 +363,7 @@ const FEATURED = [
   {
     headline: "A Complete Retail Operating System",
     title: "Project - SAJORA POS & Inventory Ecosystem",
-    text: "SAJORA is my own multi-tenant retail platform: POS, inventory, purchasing, CRM, double-entry accounting, HR and payroll, BI reports and an AI assistant — including an offline POS that keeps selling when the internet drops. Built with Laravel, Vue 3 and TypeScript, and verified by 186 automated tests.",
+    text: "SAJORA is my own multi-tenant retail platform: POS, inventory, purchasing, CRM, double-entry accounting, HR and payroll, BI reports and an AI assistant — including an offline POS that keeps selling when the internet drops, and FBR Digital Invoicing that submits every sale to FBR (PRAL) automatically with the FBR invoice number and QR code on the receipt. Built with Laravel, Vue 3 and TypeScript, and verified by 195 automated tests.",
     tag: "Web Application", img: sajoraCoverImg,
     alt: "SAJORA point-of-sale screen with a cart, coupon discount and product grid",
     href: "#project/sajora",
