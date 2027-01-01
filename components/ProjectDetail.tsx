@@ -19,6 +19,12 @@ export type ProjectDetailWork = {
   img?: string;
   alt?: string;
   live?: string;
+  slug?: string;
+  detail?: {
+    source: string; coverNote: string; features: string[]; stack: string[];
+    gallery: { src: string; alt: string; label: string }[];
+    video?: string; videoPoster?: string; demoNote?: string;
+  };
 };
 
 export default function ProjectDetail({
@@ -79,7 +85,17 @@ export default function ProjectDetail({
 
         <div className="grid gap-8 px-5 py-7 sm:px-8 lg:grid-cols-2 lg:gap-10">
           <div>
-            {detail.img ? (
+            {detail.detail?.video ? (
+              <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid var(--border)", background: "#000" }}>
+                <video
+                  src={detail.detail.video}
+                  poster={detail.detail.videoPoster}
+                  controls playsInline preload="metadata"
+                  className="aspect-video w-full"
+                  aria-label={`${detail.title} demo video`}
+                />
+              </div>
+            ) : detail.img ? (
               <div className="img-zoom" style={{ borderRadius: "16px", border: "1px solid var(--border)" }}>
                 <Image
                   src={detail.img}
@@ -95,8 +111,22 @@ export default function ProjectDetail({
               </div>
             )}
             <p className="mt-4 text-sm" style={{ color: "var(--faint)" }}>
-              {detail.img ? "Project cover from Behance." : "Behance currently hides this project's cover behind a sign-in gate, so it is shown with a designed cover tile — tap View on Behance (signed in) to see the full artwork."}
+              {detail.detail ? detail.detail.coverNote : detail.img ? "Project cover from Behance." : "Behance currently hides this project's cover behind a sign-in gate, so it is shown with a designed cover tile — tap View on Behance (signed in) to see the full artwork."}
             </p>
+            {detail.detail ? (
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {detail.detail.gallery.map((g) => (
+                  <figure key={g.src} className="min-w-0">
+                    <div className="img-zoom" style={{ borderRadius: "12px", border: "1px solid var(--border)" }}>
+                      <Image src={g.src} alt={g.alt} width={640} height={400}
+                        sizes="(max-width: 640px) 50vw, 220px"
+                        className="aspect-[8/5] w-full object-cover object-top" loading="lazy" />
+                    </div>
+                    <figcaption className="mt-1.5 text-xs font-bold" style={{ color: "var(--faint)" }}>{g.label}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : null}
           </div>
 
           <div>
@@ -109,17 +139,42 @@ export default function ProjectDetail({
               <span className="px-4 py-1.5 text-xs font-extrabold" style={{ border: "1px solid var(--border)", color: "var(--dim)", borderRadius: "999px" }}>{detail.note}</span>
             </div>
             <p className="mt-6 leading-relaxed" style={{ color: "var(--dim)" }}>{description}</p>
+            {detail.detail ? (
+              <>
+                <h3 className="font-display mt-7 text-lg font-extrabold">Key features</h3>
+                <ul className="mt-3 space-y-2 text-[15px] leading-relaxed" style={{ color: "var(--dim)" }}>
+                  {detail.detail.features.map((f) => (
+                    <li key={f} className="flex gap-2.5">
+                      <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "var(--accent)" }} />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <h3 className="font-display mt-7 text-lg font-extrabold">Tech stack</h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {detail.detail.stack.map((t) => (
+                    <span key={t} className="px-3.5 py-1.5 text-xs font-extrabold" style={{ border: "1px solid var(--border)", color: "var(--dim)", borderRadius: "999px" }}>{t}</span>
+                  ))}
+                </div>
+              </>
+            ) : null}
 
             <dl className="mt-7 space-y-3 text-[15px]">
               <div className="flex gap-3"><dt className="w-24 shrink-0 font-extrabold" style={{ color: "var(--faint)" }}>Category</dt><dd className="font-semibold">{detail.kind === "web" ? "Website / system" : "Graphic design"}</dd></div>
               <div className="flex gap-3"><dt className="w-24 shrink-0 font-extrabold" style={{ color: "var(--faint)" }}>Year</dt><dd className="font-semibold">{detail.year}</dd></div>
-              <div className="flex gap-3"><dt className="w-24 shrink-0 font-extrabold" style={{ color: "var(--faint)" }}>Source</dt><dd className="min-w-0 break-all font-semibold">Behance — behance.net/SWGraphicDesigner</dd></div>
+              <div className="flex gap-3"><dt className="w-24 shrink-0 font-extrabold" style={{ color: "var(--faint)" }}>Source</dt><dd className="min-w-0 break-all font-semibold">{detail.detail ? detail.detail.source : "Behance — behance.net/SWGraphicDesigner"}</dd></div>
             </dl>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={detail.href} target="_blank" rel="noopener noreferrer" className="btn-gold inline-flex items-center gap-2 px-8 py-3.5 text-base font-bold" aria-label={`View ${detail.title} on Behance`}>
-                View on Behance <ArrowUpRight size={16} strokeWidth={2.6} />
-              </a>
+              {detail.href.startsWith("http") ? (
+                <a href={detail.href} target="_blank" rel="noopener noreferrer" className="btn-gold inline-flex items-center gap-2 px-8 py-3.5 text-base font-bold" aria-label={`View ${detail.title} on Behance`}>
+                  View on Behance <ArrowUpRight size={16} strokeWidth={2.6} />
+                </a>
+              ) : detail.detail?.demoNote ? (
+                <span className="inline-flex items-center gap-2 px-8 py-3.5 text-base font-bold" style={{ border: "1px solid rgba(255,15,94,.45)", color: "var(--accent-2)", borderRadius: "999px" }}>
+                  {detail.detail.demoNote}
+                </span>
+              ) : null}
               {detail.live ? (
                 <a href={detail.live} target="_blank" rel="noopener noreferrer" className="btn-ghost inline-flex items-center gap-2 px-8 py-3.5 text-base font-bold">
                   Visit Live Site <ArrowUpRight size={16} strokeWidth={2.6} />

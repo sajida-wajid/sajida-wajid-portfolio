@@ -54,6 +54,14 @@ const luxuryLogoImg = "/images/behance/luxury-metallic-logo.webp";
 const coffeeLogoImg = "/images/behance/coffee-logo.webp";
 const tshirtMockupImg = "/images/behance/text-tshirt-mockup.webp";
 const roseWaterImg = "/images/behance/rose-water-spray.webp";
+const sajoraPosterImg = "/images/sajora/poster.webp";
+const sajoraCoverImg = "/images/sajora/cover.webp";
+const sajoraPosImg = "/images/sajora/pos.webp";
+const sajoraDashboardImg = "/images/sajora/dashboard.webp";
+const sajoraAccountingImg = "/images/sajora/accounting.webp";
+const sajoraReportsImg = "/images/sajora/reports.webp";
+const sajoraAiImg = "/images/sajora/ai.webp";
+const sajoraMobileImg = "/images/sajora/mobile.webp";
 const heroPortraitImg = "/images/ai/hero-girl-900.webp";
 const experienceImg = "/images/ai/about-girl-900.webp";
 const logoIcon = "/images/brand/logo-icon.webp";
@@ -273,13 +281,54 @@ const SERVICE_CARDS = [
   },
 ];
 
-type Work = { title: string; year: string; kind: "web" | "design"; note: string; href: string; img?: string; alt?: string; live?: string };
+type Work = {
+  title: string; year: string; kind: "web" | "design"; note: string; href: string;
+  img?: string; alt?: string; live?: string; slug?: string;
+  detail?: {
+    source: string; coverNote: string; features: string[]; stack: string[];
+    gallery: { src: string; alt: string; label: string }[];
+    video?: string; videoPoster?: string; demoNote?: string;
+  };
+};
 
 /* Every project from behance.net/SWGraphicDesigner, in profile order.
    Covers are her actual Behance cover images, owned locally as WebP.
    Only "Mockup Design in Photoshop" has no cover yet (not found in her
    Behance account, 2026-12-30) and renders as a designed tile. */
 const WORK: Work[] = [
+  {
+    title: "SAJORA — POS & Inventory Ecosystem", year: "2027", kind: "web",
+    note: "Multi-tenant POS, inventory, accounting & AI platform",
+    href: "#project/sajora", slug: "sajora", img: sajoraCoverImg,
+    alt: "SAJORA point-of-sale screen with a cart, coupon discount and product grid",
+    detail: {
+      source: "Original product by Sajida Wajid",
+      coverNote: "Real screens from the SAJORA demo store.",
+      features: [
+        "Fast POS checkout with barcode scanning, coupons, split payments and thermal receipts",
+        "Offline POS that keeps selling without internet and syncs when the connection returns",
+        "Inventory ledger with batches, expiry alerts, transfers and stock counts",
+        "Purchasing, suppliers, customer credit, loyalty points and gift cards",
+        "Double-entry accounting with profit & loss, balance sheet and tax reports",
+        "HR, attendance and payroll with payslips",
+        "BI dashboards and an AI assistant that answers questions from real store data",
+        "Multi-branch, multi-tenant design with role-based permissions and audit logs",
+        "186 automated tests covering sales, stock, accounting and security rules",
+      ],
+      stack: ["Laravel", "Vue 3", "TypeScript", "MySQL", "Redis", "Docker", "Tailwind CSS"],
+      gallery: [
+        { src: sajoraPosImg, alt: "SAJORA POS checkout screen", label: "POS checkout" },
+        { src: sajoraDashboardImg, alt: "SAJORA dashboard with sales and stock indicators", label: "Dashboard" },
+        { src: sajoraAccountingImg, alt: "SAJORA accounting overview", label: "Accounting" },
+        { src: sajoraReportsImg, alt: "SAJORA business intelligence reports", label: "BI reports" },
+        { src: sajoraAiImg, alt: "SAJORA AI assistant answering a sales question", label: "AI assistant" },
+        { src: sajoraMobileImg, alt: "SAJORA POS on a mobile phone", label: "Mobile POS" },
+      ],
+      video: "/videos/sajora-demo.mp4",
+      videoPoster: sajoraPosterImg,
+      demoNote: "Live demo coming soon",
+    },
+  },
   { title: "Hauling Ops", year: "2026", kind: "web", note: "Booking & pricing pages", href: "https://www.behance.net/gallery/260413993/Hauling-Ops", img: haulingImg, alt: "Hauling Ops project cover from Behance — pricing cards with Book Now buttons" },
   { title: "Simpsons Tree Services", year: "2026", kind: "web", note: "Service business website", href: "https://www.behance.net/gallery/260413927/Simpsons-Tree-Services", img: simpsonsImg, alt: "Simpsons Tree Services project cover from Behance" },
   { title: "RoomRest Hostel Management System", year: "2026", kind: "web", note: "Hostel booking & records system", href: "https://www.behance.net/gallery/260413775/ON-RoomRest-Hostel-Management-System", img: roomrestImg, alt: "RoomRest Hostel Management System project cover from Behance" },
@@ -308,6 +357,14 @@ const WORK: Work[] = [
 ];
 
 const FEATURED = [
+  {
+    headline: "A Complete Retail Operating System",
+    title: "Project - SAJORA POS & Inventory Ecosystem",
+    text: "SAJORA is my own multi-tenant retail platform: POS, inventory, purchasing, CRM, double-entry accounting, HR and payroll, BI reports and an AI assistant — including an offline POS that keeps selling when the internet drops. Built with Laravel, Vue 3 and TypeScript, and verified by 186 automated tests.",
+    tag: "Web Application", img: sajoraCoverImg,
+    alt: "SAJORA point-of-sale screen with a cart, coupon discount and product grid",
+    href: "#project/sajora",
+  },
   {
     headline: "Live Company Website, Built For Trust",
     title: "Project - Arabian Pillar",
@@ -839,7 +896,7 @@ function AboutSection({ go }: { go: (id: string) => void }) {
 }
 
 /* ---------- 4. portfolio: featured entries + full Behance gallery ---------- */
-/* Portfolio filter menu: counts are computed from WORK (all 25 projects,
+/* Portfolio filter menu: counts are computed from WORK (all 26 projects,
    featured included) so the pill count always matches the cards shown. */
 const FILTERS = [
   { id: "all", label: "All Work", icon: LayoutGrid },
@@ -902,7 +959,7 @@ function PortfolioSection({ go }: { go: (id: string) => void }) {
   const gridHeadRef = useRef<HTMLDivElement>(null);
   /* Portfolio Detail: selected project href, mirrored in the URL hash
      (#project/<slug>) so the back button closes it and links are shareable.
-     Prev/next walks the current filter's projects (all 25 on All Work). */
+     Prev/next walks the current filter's projects (all 26 on All Work). */
   const [selected, setSelected] = useState<string | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -913,7 +970,7 @@ function PortfolioSection({ go }: { go: (id: string) => void }) {
     openerRef.current = opener ?? (document.activeElement as HTMLElement | null);
     setSelected(w.href);
     pushedRef.current = true;
-    window.history.pushState(null, "", `#project/${projectSlug(w.title)}`);
+    window.history.pushState(null, "", `#project/${w.slug ?? projectSlug(w.title)}`);
   };
   const closeProject = () => {
     /* If we pushed the hash, Back closes the detail (popstate syncs state);
@@ -947,7 +1004,7 @@ function PortfolioSection({ go }: { go: (id: string) => void }) {
       const list = navList.some((w) => w.href === cur) ? navList : WORK;
       const idx = list.findIndex((w) => w.href === cur);
       const w = list[(idx + dir + list.length) % list.length];
-      if (w) window.history.replaceState(null, "", `#project/${projectSlug(w.title)}`);
+      if (w) window.history.replaceState(null, "", `#project/${w.slug ?? projectSlug(w.title)}`);
       return w ? w.href : cur;
     });
   };
@@ -957,7 +1014,7 @@ function PortfolioSection({ go }: { go: (id: string) => void }) {
     const syncFromHash = () => {
       const m = window.location.hash.match(/^#project\/(.+)$/);
       if (!m) { pushedRef.current = false; setSelected(null); return; }
-      const found = WORK.find((w) => projectSlug(w.title) === m[1]);
+      const found = WORK.find((w) => (w.slug ?? projectSlug(w.title)) === m[1]);
       setSelected(found ? found.href : null);
     };
     syncFromHash();
@@ -1032,7 +1089,7 @@ function PortfolioSection({ go }: { go: (id: string) => void }) {
         <SectionHead
           eyebrow="My Awesome Work"
           title="My Portfolio"
-          intro="With a strong foundation in full-stack development and a keen eye for design, I specialize in creating interactive, responsive websites and systems. Every project below is real work from my Behance."
+          intro="With a strong foundation in full-stack development and a keen eye for design, I specialize in creating interactive, responsive websites and systems. SAJORA, my own retail platform, leads the list — followed by real client and design work from my Behance."
         />
 
         {/* ---- portfolio filter menu: click a category, only its work shows ---- */}
@@ -1076,11 +1133,11 @@ function PortfolioSection({ go }: { go: (id: string) => void }) {
             <p className="mx-auto mt-3 max-w-xl leading-relaxed" style={{ color: "var(--dim)" }}>
               {filter === "all"
                 ? expanded
-                  ? "All 25 projects from my Behance — client websites and systems first, then the graphic design work where I started."
-                  : "Four highlighted projects up front — a live company website, my hostel management system, booking pages and a service-business site. Tap View All Projects below to see all 25."
+                  ? "All 26 projects — SAJORA first, then client websites and systems, then the graphic design work where I started."
+                  : "Four highlighted projects up front — SAJORA, my POS and inventory ecosystem, a live company website, my hostel management system and booking pages. Tap View All Projects below to see all 26."
                 : expanded
                   ? filter === "web"
-                    ? "All 11 website and system projects from my Behance, including the featured builds."
+                    ? "All 12 website and system projects, led by SAJORA and including the featured builds."
                     : "All 14 graphic design projects from my Behance — the design work where I started."
                   : `The first 4 of my ${ordered.length} ${filter === "web" ? "website and system" : "graphic design"} projects — tap View All Projects below to see the rest.`}
             </p>
