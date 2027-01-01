@@ -23,7 +23,7 @@ export type ProjectDetailWork = {
   detail?: {
     source: string; coverNote: string; features: string[]; stack: string[];
     gallery: { src: string; alt: string; label: string }[];
-    video?: string; videoPoster?: string; demoNote?: string;
+    video?: string; videoPoster?: string; demoUrl?: string;
   };
 };
 
@@ -170,10 +170,10 @@ export default function ProjectDetail({
                 <a href={detail.href} target="_blank" rel="noopener noreferrer" className="btn-gold inline-flex items-center gap-2 px-8 py-3.5 text-base font-bold" aria-label={`View ${detail.title} on Behance`}>
                   View on Behance <ArrowUpRight size={16} strokeWidth={2.6} />
                 </a>
-              ) : detail.detail?.demoNote ? (
-                <span className="inline-flex items-center gap-2 px-8 py-3.5 text-base font-bold" style={{ border: "1px solid rgba(255,15,94,.45)", color: "var(--accent-2)", borderRadius: "999px" }}>
-                  {detail.detail.demoNote}
-                </span>
+              ) : detail.detail?.demoUrl ? (
+                <a href={detail.detail.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-gold inline-flex items-center gap-2 px-8 py-3.5 text-base font-bold" aria-label={`Open live demo of ${detail.title}`}>
+                  Live Demo <ArrowUpRight size={16} strokeWidth={2.6} />
+                </a>
               ) : null}
               {detail.live ? (
                 <a href={detail.live} target="_blank" rel="noopener noreferrer" className="btn-ghost inline-flex items-center gap-2 px-8 py-3.5 text-base font-bold">

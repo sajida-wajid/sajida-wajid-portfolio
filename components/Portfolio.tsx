@@ -288,7 +288,7 @@ type Work = {
   detail?: {
     source: string; coverNote: string; features: string[]; stack: string[];
     gallery: { src: string; alt: string; label: string }[];
-    video?: string; videoPoster?: string; demoNote?: string;
+    video?: string; videoPoster?: string; demoUrl?: string;
   };
 };
 
@@ -315,7 +315,7 @@ const WORK: Work[] = [
         "HR, attendance and payroll with payslips",
         "BI dashboards and an AI assistant that answers questions from real store data",
         "Multi-branch, multi-tenant design with role-based permissions and audit logs",
-        "195 automated tests covering sales, stock, accounting and security rules",
+        "200 automated tests covering sales, stock, accounting and security rules",
       ],
       stack: ["Laravel", "Vue 3", "TypeScript", "MySQL", "Redis", "Docker", "Tailwind CSS"],
       gallery: [
@@ -329,7 +329,7 @@ const WORK: Work[] = [
       ],
       video: "/videos/sajora-demo.mp4",
       videoPoster: sajoraPosterImg,
-      demoNote: "Live demo coming soon",
+      demoUrl: "https://sajora-demo-production.up.railway.app",
     },
   },
   { title: "Hauling Ops", year: "2026", kind: "web", note: "Booking & pricing pages", href: "https://www.behance.net/gallery/260413993/Hauling-Ops", img: haulingImg, alt: "Hauling Ops project cover from Behance — pricing cards with Book Now buttons" },
@@ -363,7 +363,7 @@ const FEATURED = [
   {
     headline: "A Complete Retail Operating System",
     title: "Project - SAJORA POS & Inventory Ecosystem",
-    text: "SAJORA is my own multi-tenant retail platform: POS, inventory, purchasing, CRM, double-entry accounting, HR and payroll, BI reports and an AI assistant — including an offline POS that keeps selling when the internet drops, and FBR Digital Invoicing that submits every sale to FBR (PRAL) automatically with the FBR invoice number and QR code on the receipt. Built with Laravel, Vue 3 and TypeScript, and verified by 195 automated tests.",
+    text: "SAJORA is my own multi-tenant retail platform: POS, inventory, purchasing, CRM, double-entry accounting, HR and payroll, BI reports and an AI assistant — including an offline POS that keeps selling when the internet drops, and FBR Digital Invoicing that submits every sale to FBR (PRAL) automatically with the FBR invoice number and QR code on the receipt. Built with Laravel, Vue 3 and TypeScript, and verified by 200 automated tests.",
     tag: "Web Application", img: sajoraCoverImg,
     alt: "SAJORA point-of-sale screen with a cart, coupon discount and product grid",
     href: "#project/sajora",
